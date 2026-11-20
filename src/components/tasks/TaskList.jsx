@@ -1,4 +1,5 @@
 import { useTasks } from '../../contexts/TaskContext';
+import { useLanguage } from '../../contexts/LanguageContext';
 import TaskItem from './TaskItem';
 
 function TaskList( {onEdit} ){
@@ -6,11 +7,15 @@ function TaskList( {onEdit} ){
         tasks,
         loading,
         error} = useTasks();
+    const { t } = useLanguage();
 
     if(loading){
         return(
             <div className='task-empty-state'>
-                <div className='spinner-border' role='status' aria-label='Cargando tareas'>
+                <div className='spinner-border' role='status' aria-label={t('loadingTasks')}>
+                    <span className='visually-hidden'>
+                        {t('loadingTasks')}
+                    </span>
                 </div>
             </div>
         );
@@ -31,10 +36,10 @@ function TaskList( {onEdit} ){
                     ✓
                 </div>
                 <h3>
-                    No tienes tareas.
+                    {t('noTasks')}
                 </h3>
                 <p>
-                    Crea tu primer tarea para comenzar.
+                    {t('noTasksDescription')}
                 </p>
             </div>
         );

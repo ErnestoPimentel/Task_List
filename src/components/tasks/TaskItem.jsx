@@ -1,20 +1,22 @@
 import { useTasks } from '../../contexts/TaskContext';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 function TaskItem({task, onEdit}){
     const {
         toggleTask,
         deleteTask
     } = useTasks();
+    const { t } = useLanguage();
 
     const priorityLabels = {
-        low: 'Baja',
-        medium: 'Media',
-        high: 'Alta'
+        low: t('low'),
+        medium: t('medium'),
+        high: t('high')
     };
 
     const handleDelete = async() => {
-        const confirmed = window.confirm(`¿Eliminar la tarea ${task.title}?`);
+        const confirmed = window.confirm(`${t('confirmDeleteTask')} ${task.title}?`);
 
         if(!confirmed){
             return;
@@ -26,7 +28,7 @@ function TaskItem({task, onEdit}){
     return(
         <article className={`task-item ${task.completed ? 'task-item-completed' : ''}`}>
             <div className='task-check'>
-                <input type='checkbox' checked={task.completed} onChange={() => toggleTask(task)} aria-label={`Completar ${task.title}`} />
+                <input type='checkbox' checked={task.completed} onChange={() => toggleTask(task)} aria-label={`${t('completeTask')} ${task.title}`} />
             </div>
 
             <div className='task-content'>
@@ -38,22 +40,22 @@ function TaskItem({task, onEdit}){
                 )}
                 <div className='task-meta'>
                     <span className={`task-priority priority-${task.priority}`}>
-                        {priorityLabels[task.priority]}
+                        {priorityLabels[task.priority] || t('medium')}
                     </span>
                 </div>
             </div>
 
             <div className='task-actions'>
                 <Link to={`/tareas/${task.id}`} className='btn btn-sm btn-light'>
-                    Ver
+                    {t('view')}
                 </Link>
 
                 <button type='button' className='btn btn-sm btn-light' onClick={() => onEdit(task)}>
-                    Editar
+                    {t('editTask')}
                 </button>
 
                 <button type='button' className='btn btn-sm btn-outline-danger' onClick={handleDelete}>
-                    Eliminar
+                    {t('deleteTask')}
                 </button>
             </div>
 

@@ -76,6 +76,11 @@ const translations = {
     taskDescriptionPlaceholder: 'Describe la tarea.',
     optionalField: 'Este campo es opcional',
     saveChanges: 'Guardar cambios',
+    loadingTasks: 'Cargando tareas...',
+    noTasks: 'No tienes tareas.',
+    noTasksDescription: 'Crea tu primera tarea para comenzar.',
+    confirmDeleteTask: '¿Deseas eliminar esta tarea?',
+    view: 'Ver',
   },
 
   en: {
@@ -150,6 +155,11 @@ const translations = {
     taskDescriptionPlaceholder: 'Describe the task.',
     optionalField: 'This field is optional',
     saveChanges: 'Save changes',
+    loadingTasks: 'Loading tasks...',
+    noTasks: 'You have no tasks.',
+    noTasksDescription: 'Create your first task to get started.',
+    confirmDeleteTask: 'Do you want to delete this task?',
+    view: 'View',
   },
 };
 
