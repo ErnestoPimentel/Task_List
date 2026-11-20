@@ -67,7 +67,15 @@ const translations = {
     manageTasks: 'Administrar tareas',
     scheduledPendingTasks: 'Tareas pendientes programadas.',
     loadingScheduledTasks: 'Cargando tareas programadas...',
-    markAsRead: 'Marcar como leída'
+    markAsRead: 'Marcar como leída',
+    noScheduledTasks: 'No hay tareas programadas.',
+    noScheduledTasksDescription: 'Las tareas pendientes con fecha y hora aparecerán aquí.',
+    noDescription: 'Sin descripción',
+    overdue: 'Fecha vencida',
+    taskTitlePlaceholder: 'Escribe el nombre de la tarea.',
+    taskDescriptionPlaceholder: 'Describe la tarea.',
+    optionalField: 'Este campo es opcional',
+    saveChanges: 'Guardar cambios',
   },
 
   en: {
@@ -133,7 +141,15 @@ const translations = {
     manageTasks: 'Manage tasks',
     scheduledPendingTasks: 'Scheduled pending tasks.',
     loadingScheduledTasks: 'Loading scheduled tasks...',
-    markAsRead: 'Mark as read'
+    markAsRead: 'Mark as read',
+    noScheduledTasks: 'No scheduled tasks.',
+    noScheduledTasksDescription: 'Pending tasks with a date and time will appear here.',
+    noDescription: 'No description',
+    overdue: 'Overdue',
+    taskTitlePlaceholder: 'Enter the task name.',
+    taskDescriptionPlaceholder: 'Describe the task.',
+    optionalField: 'This field is optional',
+    saveChanges: 'Save changes',
   },
 };
 

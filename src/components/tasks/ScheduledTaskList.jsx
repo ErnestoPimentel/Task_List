@@ -1,12 +1,25 @@
-import {Link} from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 function ScheduledTaskList({tasks}){
-    const scheduledTasks = tasks
+    const { language, t } = useLanguage();
+    const dateLocale = language === 'es' ? 'es-MX' : 'en-US';
+    const scheduledTasks = [...tasks]
         .filter((task) => task.dueDate && !task.completed)
         .sort(
             (a, b) => new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime()
         );
-    
+
+    const getPriorityLabel = (priority) => {
+        const priorities = {
+            high: 'high',
+            medium: 'medium',
+            low: 'low',
+        };
+        return t(priorities[priority] || 'low')
+    };
+
+
     if(scheduledTasks.length === 0){
         return(
             <div className='task-empty-state'>
@@ -14,10 +27,10 @@ function ScheduledTaskList({tasks}){
                     ◷
                 </div>
                 <h3>
-                    No hay tareas programadas.
+                    {t('noScheduledTasks')}
                 </h3>
                 <p>
-                    Las tareas pendientes con fecha y hora apareceran aqui.
+                    {t('noScheduledTasksDescription')}
                 </p>
             </div>
         );
@@ -33,14 +46,14 @@ function ScheduledTaskList({tasks}){
                     <article className='scheduled-task-item' key={task.id}>
                         <div className='scheduled-task-date'>
                             <span>
-                                {dueDate.toLocaleDateString('es-MX', {
+                                {dueDate.toLocaleDateString(dateLocale, {
                                     day: '2-digit',
                                     month: 'short'
                                 })}
                             </span>
                             <strong>
                                 {
-                                    dueDate.toLocaleTimeString('es-MX', {
+                                    dueDate.toLocaleTimeString(dateLocale, {
                                         hour: '2-digit',
                                         minute: '2-digit'
                                     })
@@ -53,21 +66,17 @@ function ScheduledTaskList({tasks}){
                                 {task.title}
                             </Link>
                             <p>
-                                {task.description || 'Sin descripción'}
+                                {task.description || t('noDescription')}
                             </p>
                             <span className={
                                 isOverdue ? 'scheduled-task-status overdue' : 'scheduled-task-status'
                             }>
-                                {isOverdue ? 'Fecha vencida' : 'Pendiente'}
+                                {isOverdue ? t('overdue') : t('pending')}
                             </span>
                         </div>
                         <span className={`task-priority priority-${task.priority}`}>
                             {
-                                task.priority === 'high'
-                                    ? 'Alta'
-                                    : task.priority === 'medium'
-                                        ? 'Media'
-                                        : 'Baja'
+                                getPriorityLabel(task.priority)
                             }
                         </span>
                     </article>
