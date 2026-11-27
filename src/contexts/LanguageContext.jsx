@@ -81,6 +81,14 @@ const translations = {
     noTasksDescription: 'Crea tu primera tarea para comenzar.',
     confirmDeleteTask: '¿Deseas eliminar esta tarea?',
     view: 'Ver',
+    taskDetails: 'Detalle de tarea',
+    status: 'Estado',
+    createdAt: 'Creada',
+    noTaskDescription: 'Esta tarea no tiene descripción.',
+    backToTasks: 'Volver a tareas',
+    taskNotFound: 'Tarea no encontrada.',
+    requestedTaskDoesNotExist: 'La tarea solicitada no existe.',
+    backToTaskList: 'Volver a la lista de tareas',
   },
 
   en: {
@@ -160,6 +168,14 @@ const translations = {
     noTasksDescription: 'Create your first task to get started.',
     confirmDeleteTask: 'Do you want to delete this task?',
     view: 'View',
+    taskDetails: 'Task details',
+    status: 'Status',
+    createdAt: 'Created',
+    noTaskDescription: 'This task has no description.',
+    backToTasks: 'Back to tasks',
+    taskNotFound: 'Task not found.',
+    requestedTaskDoesNotExist: 'The requested task does not exist.',
+    backToTaskList: 'Back to task list',
   },
 };
 
