@@ -7,13 +7,27 @@ function TaskItem({task, onEdit}){
         toggleTask,
         deleteTask
     } = useTasks();
-    const { t } = useLanguage();
+    const { language, t } = useLanguage();
 
     const priorityLabels = {
         low: t('low'),
         medium: t('medium'),
         high: t('high')
     };
+
+    const dueDate = task.dueDate? new Date(task.dueDate) : null;
+
+    const hasValidDueDate = dueDate && !Number.isNaN(dueDate.getTime());
+
+    const formattedDueDate = hasValidDueDate ? new Intl.DateTimeFormat(
+        language === 'en' ? 'en-US' : 'es-MX',
+        {
+            dateStyle: 'medium',
+            timeStyle: 'short'
+        }
+    ).format(dueDate) : '';
+
+    const isOverdue = hasValidDueDate && task.completed && dueDate.getTime() < Date.now();
 
     const handleDelete = async() => {
         const confirmed = window.confirm(`${t('confirmDeleteTask')} ${task.title}?`);
@@ -42,6 +56,21 @@ function TaskItem({task, onEdit}){
                     <span className={`task-priority priority-${task.priority}`}>
                         {priorityLabels[task.priority] || t('medium')}
                     </span>
+                    {hasValidDueDate && (
+                        <span className={isOverdue ? 'text-danger':'text-secondary'} aria-label={`${t('dueDate')} : ${formattedDueDate}${isOverdue ? `, ${t('overdue')}` : ''}`}>
+                            <span aria-hidden="true">
+                                ◷
+                            </span>{' '}
+                            <time dateTime={dueDate.toISOString()}>
+                                {formattedDueDate}
+                            </time>
+                            {isOverdue && (
+                                <span className='badge text-bg-danger ms-2'>
+                                    {t('overdue')}
+                                </span>
+                            )}
+                        </span>
+                    )}
                 </div>
             </div>
 

@@ -40,6 +40,10 @@ src/
 - Creación de tareas con título, descripción y prioridad.
 - Captura opcional de fecha y hora programadas desde el formulario de tareas.
 - Edición de los datos de la tarea, incluida su fecha y hora programadas.
+- Búsqueda de tareas por título o descripción.
+- Filtros combinables por estado y prioridad.
+- Orden de la lista por fecha programada, fecha de creación o prioridad.
+- Validación del título obligatorio con mensaje en el idioma seleccionado.
 - Cambio del estado de una tarea entre pendiente y completada.
 - Eliminación de tareas.
 - Persistencia local de tareas.
@@ -55,7 +59,7 @@ src/
 
 - Traducciones en español e inglés administradas por `LanguageContext`.
 - Cambio de idioma desde Configuración y persistencia de la selección en LocalStorage.
-- Textos traducidos en navegación, cabecera, dashboard, tareas, tareas programadas, notificaciones y selector de idioma.
+- Textos traducidos en navegación, cabecera, dashboard, lista y formulario de tareas, detalle, tareas programadas, notificaciones y selector de idioma.
 - Etiquetas traducidas para acciones, indicadores, prioridades y estados de tarea.
 
 
@@ -63,7 +67,7 @@ src/
 
 La autenticación es de demostración: utiliza un usuario definido en el código y no valida credenciales con un servidor. Las tareas se guardan localmente en el mismo navegador y no se sincronizan entre dispositivos o usuarios.
 
-El detalle de tarea y el dashboard presentan información de las tareas guardadas. El formulario permite establecer o modificar título, descripción, prioridad y fecha/hora opcional; la vista de tareas programadas resume las pendientes con fecha y señala las vencidas. Las notificaciones se calculan a partir de las tareas locales y se refrescan mientras la aplicación está abierta. Configuración permite cambiar el idioma de la interfaz. Aunque el flujo de edición está integrado en la lista, todavía requiere validación funcional; la vista de tareas compartidas sigue siendo inicial.
+La lista permite buscar por título o descripción, combinar filtros de estado y prioridad, y ordenar las tareas por fecha programada, creación o prioridad. El formulario valida que el título no esté vacío y permite definir o modificar título, descripción, prioridad y fecha/hora opcional. El detalle y el dashboard presentan información de las tareas guardadas; la vista programada resume pendientes con fecha e identifica vencidas. Las notificaciones se calculan a partir de tareas locales y se actualizan mientras la aplicación está abierta. Configuración permite cambiar el idioma. Algunas pantallas, como el inicio de sesión, los encabezados de tareas y configuración, aún contienen textos fijos; la vista de tareas compartidas sigue siendo inicial.
 
 ## Ejecución
 
@@ -84,6 +88,3 @@ Comandos disponibles:
 - Revisar el ciclo de vida de las notificaciones al completar o eliminar tareas y al limpiar los datos locales.
 - Implementar tareas compartidas y completar la traducción de las pantallas que aún muestran textos fijos.
 - Sustituir la autenticación de demostración por un servicio real si el proyecto requiere cuentas de usuario.
-
-## Correcciones menores
-- Etiqueta select no se visualiza correctamente en Chrome. En Edge se ve bien.
