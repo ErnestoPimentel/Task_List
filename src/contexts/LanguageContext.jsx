@@ -93,7 +93,11 @@ const translations = {
         backToTasks: 'Volver a tareas',
         taskNotFound: 'Tarea no encontrada.',
         requestedTaskDoesNotExist: 'La tarea solicitada no existe.',
-        backToTaskList: 'Volver a la lista de tareas'
+        backToTaskList: 'Volver a la lista de tareas',
+        sortBy: 'Ordenar por',
+        sortDueDate: 'Fecha programada',
+        sortRecentlyCreated: 'Creación más reciente',
+        sortByPriority: 'Prioridad alta primero',
     },
 
     en: {
@@ -186,7 +190,11 @@ const translations = {
         backToTasks: 'Back to tasks',
         taskNotFound: 'Task not found.',
         requestedTaskDoesNotExist: 'The requested task does not exist.',
-        backToTaskList: 'Back to task list'
+        backToTaskList: 'Back to task list',
+        sortBy: 'Sort by',
+        sortDueDate: 'Due date',
+        sortRecentlyCreated: 'Recently created',
+        sortByPriority: 'Highest priority first',
     }
 };
 

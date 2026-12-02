@@ -3,6 +3,22 @@ import { useTasks } from '../../contexts/TaskContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import TaskItem from './TaskItem';
 
+function getTimestamp(value){
+    if(!value)
+        return 0;
+    const timestamp = new Date(value).getTime();
+    return Number.isNaN(timestamp) ? 0 : timestamp;
+}
+
+function getDueDateTimestamp(task){
+    if(!task)
+        return Number.POSITIVE_INFINITY;
+
+    const timestamp = new Date(task.dueDate).getTime();
+
+    return Number.isNaN(timestamp) ? Number.POSITIVE_INFINITY : timestamp;
+}
+
 function TaskList( {onEdit} ){
     const {
         tasks,
@@ -14,7 +30,8 @@ function TaskList( {onEdit} ){
     const [search, setSearch] = useState('');
     const [statusFilter, setStatusFilter] = useState('all');
     const [priorityFilter, setPriorityFilter] = useState('all');
-    
+    const [sortBy, setSortBy] = useState('dueDate');
+
     const normalizedSearch = search.trim().toLocaleLowerCase();
 
     const filteredTasks = tasks.filter(
@@ -27,6 +44,37 @@ function TaskList( {onEdit} ){
             return matchesSearch && matchesStatus && matchesPriority;
         }
     );
+
+    const priorityOrder = {
+        high: 0,
+        medium: 1,
+        low: 2
+    };
+
+    const sortedTasks = [...filteredTasks].sort((firstTask, secondTask) => {
+        if(sortBy === 'recent'){
+            return getTimestamp(secondTask.createdAt) - getTimestamp(firstTask.createdAt);
+        }
+
+        if(sortBy === 'priority'){
+            const firstPriority = priorityOrder[firstTask.priority] ?? 3;
+            const secondPriority = priorityOrder[secondTask.priority] ?? 3;
+
+            if(firstPriority !== secondPriority){
+                return firstPriority - secondPriority;
+            }
+        }
+
+        const firstDueDate = getDueDateTimestamp(firstTask);
+        const secondDueDate = getDueDateTimestamp(secondTask);
+
+        if(firstDueDate !== secondDueDate){
+            return firstDueDate < secondDueDate ? -1 : 1;
+        }
+
+        //Si dos tareas tienen la misma fecha, muestra primero la creada recientemente
+        return getTimestamp(secondTask.createdAt) - getTimestamp(firstTask.createdAt);
+    })
 
     const clearFilters = () => {
         setSearch('');
@@ -73,7 +121,7 @@ function TaskList( {onEdit} ){
     return(
         <>
             <div className='row g-3 mb-4'>
-                <div className='col-12 col-lg-4'>
+                <div className='col-12 col-md-6 col-xl-3'>
                     <label htmlFor='task-search' className='form-label'>
                         {t('search')}
                     </label>
@@ -88,7 +136,7 @@ function TaskList( {onEdit} ){
                         placeholder={t('searchTasks')} 
                     />
                 </div>
-                <div className='col-12 col-md-6 col-lg-4'>
+                <div className='col-12 col-md-6 col-xl-3'>
                     <label htmlFor='task-status-filter' className='form-label'>
                         {t('filterByStatus')}
                     </label>
@@ -104,7 +152,7 @@ function TaskList( {onEdit} ){
                         </option>
                     </select>
                 </div>
-                <div className='col-12 col-md-6 col-lg-4'>
+                <div className='col-12 col-md-6 col-xl-3'>
                     <label htmlFor='task-priority-filter' className='form-label'>
                         {t('filterByPriority')}
                     </label>
@@ -123,10 +171,26 @@ function TaskList( {onEdit} ){
                         </option>
                     </select>
                 </div>
+                <div className='col-12 col-md-6 col-xl-3'>
+                    <label htmlFor='task-sort' className='form-label'>
+                        {t('sortBy')}
+                    </label>
+                    <select id='task-sort' className='form-select' value={sortBy} onChange={(event) => setSortBy(event.target.value)}>
+                        <option value='dueDate'>
+                            {t('sortDueDate')}
+                        </option>
+                        <option value='recent'>
+                            {t('sortRecentlyCreated')}
+                        </option>
+                        <option value='priority'>
+                            {t('sortByPriority')}
+                        </option>
+                    </select>
+                </div>
             </div>
 
             {
-                filteredTasks.length === 0 ? (
+                sortedTasks.length === 0 ? (
                     <div className='task-empty-state'>
                         <h3>
                             {t('noMatchingTasks')}
@@ -140,7 +204,7 @@ function TaskList( {onEdit} ){
                     </div>
                 ) : (
                     <div className='task-list'>
-                        {filteredTasks.map((task) => (
+                        {sortedTasks.map((task) => (
                             <TaskItem key={task.id} task={task} onEdit={onEdit} />
                         ))}
                     </div>
