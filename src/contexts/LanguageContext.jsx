@@ -98,6 +98,8 @@ const translations = {
         sortDueDate: 'Fecha programada',
         sortRecentlyCreated: 'Creación más reciente',
         sortByPriority: 'Prioridad alta primero',
+        saving: 'Guardando...',
+        saveTaskError: 'No se pudo guardar la tarea. Inténtalo de nuevo.',
     },
 
     en: {
@@ -195,6 +197,8 @@ const translations = {
         sortDueDate: 'Due date',
         sortRecentlyCreated: 'Recently created',
         sortByPriority: 'Highest priority first',
+        saving: 'Saving...',
+        saveTaskError: 'The task could not be saved. Please try again.',
     }
 };
 
